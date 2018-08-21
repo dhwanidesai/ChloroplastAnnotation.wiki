@@ -1,5 +1,12 @@
 Old SOP for annotating chloroplast seqeunces from 16S amplicon sequencing runs
 
+## Helper scripts for annotating Chloroplast sequences amplified by 16S universal primers
+
+This pipeline is an extension to the 16S amplicon processing SOP provided at the Microbiome Helper Wiki:
+
+https://github.com/LangilleLab/microbiome_helper/wiki/16S-Bacteria-and-Archaea-Standard-Operating-Procedure
+
+
 Essentially, we utilize this SOP to annotate Chloroplast sequences using the Greengenes database with QIIME scripts. But, since the taxonomy information for chloroplast sequences is not extensive, we use an additional process of separating the Chloroplast reads from the dataset (as annotated by QIIME using Greengenes) and picking OTUs again using the PhytoRef database (http://phytoref.sb-roscoff.fr/) with the taxonomy info included therein.
 
 ## Installation
