@@ -1,4 +1,4 @@
-Old SOP for annotating chloroplast seqeunces from 16S amplicon sequencing runs
+# Old SOP for annotating chloroplast seqeunces from 16S amplicon sequencing runs
 
 ## Helper scripts for annotating Chloroplast sequences amplified by 16S universal primers
 
