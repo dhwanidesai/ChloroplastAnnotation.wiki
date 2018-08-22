@@ -8,10 +8,8 @@ Starting with raw fastq files which could have other types of sequences e.g nifH
 
 We can do this using the Perl script separate-sequences-by-primers.pl 
 We need to run this script separately on the Forward and Reverse fastq sequence files specifying the forward and 
-# reverse primer sequences respectively
-#
-#       Note:- Make sure that the output folders or storing the 16S and not-16S (those that do not match the primer sequence)
-#       already exist and are writable
-#
-# Here in this example, the nifhForward and nifhReverse folders will store the seuqnces that do not mathc the 16S forward  and 
-# reverse primers respectively  
+reverse primer sequences respectively
+
+Note:- Make sure that the output folders or storing the 16S and not-16S (those that do not match the primer sequence) already exist and are writable
+
+Here in this example, the nifhForward and nifhReverse folders will store the seuqnces that do not mathc the 16S forward and reverse primers respectively  
