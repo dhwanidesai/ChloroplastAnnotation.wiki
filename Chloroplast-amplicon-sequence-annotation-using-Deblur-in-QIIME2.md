@@ -13,3 +13,11 @@ reverse primer sequences respectively
 Note:- Make sure that the output folders or storing the 16S and not-16S (those that do not match the primer sequence) already exist and are writable
 
 Here in this example, the nifhForward and nifhReverse folders will store the seuqnces that do not mathc the 16S forward and reverse primers respectively  
+
+## Forward sequences
+
+<code> perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p GTGYCAGCMGCCGCGGTAA -m 16SForward -u not16S_Forward Forward/*.gz <\code>
+
+###################### Reverse sequences
+
+perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p CCGYCAATTYMTTTRAGTTT -m 16SReverse -u nifhReverse --orient reverse Reverse/*.gz
