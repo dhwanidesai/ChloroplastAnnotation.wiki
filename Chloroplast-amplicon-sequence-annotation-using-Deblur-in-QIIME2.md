@@ -40,7 +40,7 @@ run through all samples using listfiles and a Perl one-liner (recommended)
 
 ### One pair of samples at a time using shell script
 
-<code> filteredCommonPEreads.sh C0375_ACAGTG_L001_R1_001-cleaned.fastq C0375_ACAGTG_L001_R2_001-cleaned.fastq <\code>
+<code> filteredCommonPEreads.sh C0375_ACAGTG_L001_R1_001-cleaned.fastq C0375_ACAGTG_L001_R2_001-cleaned.fastq </code>
 
 ### All samples using a listfile and Perl one-liner
 The listfile should have both forward and reverse files for each sample (one sample per line) separated by "\t"
@@ -51,18 +51,14 @@ Sample2_R1.fastq \t Sample2_R2.fastq
 .
 
 <code> ls -1 16SForward/*R1* > 16SForward_R1-files.list </code>
+
 <code> ls -1 16SReverse/*R2* > 16SReverse_R2-files.list </code>
+
 <code> paste 16SForward_R1-files.list 16SReverse_R2-files.list > fastq-files-for-matching.list </code>
+
 <code> perl -e '$file=shift;open(F,$file);while ($line=<F>){chomp $line;@temp=split("\t",$line);system("./filteredCommonPEreads.sh $temp[0] $temp[1]")}' fastq-files-for-matching.list </code>
 
-# The above pairing up step will result in matched forward and reverse files for each sample in the 16SForward and
-# 16SReverse folders respectivley
-# Now, we need to remove or trim  the primer sequences from the samples using the program cutadapt as mentioned at the link below
-# https://github.com/LangilleLab/microbiome_helper/wiki/DADA2-16S-Chemerin-Tutorial
-# Thsi step would require the GNU unix utility Parallel and the program cutadapt to be installed 
+The above pairing up step will result in matched forward and reverse files for each sample in the 16SForward and 16SReverse folders respectively.
 
-########################
-
-parallel --link --jobs 24 'cutadapt --pair-filter any --no-indels --discard-untrimmed -g GTGYCAGCMGCCGCGGTAA -G CCGYCAATTYMTTTRAGTTT -o primer_trimmed_fastqs/{1/}.gz -p primer_trimmed_fastqs/{2/}.gz {1} {2} > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' ::: 16SForward/*R1*matched* ::: 16SReverse/*R2*matched*
 
   
