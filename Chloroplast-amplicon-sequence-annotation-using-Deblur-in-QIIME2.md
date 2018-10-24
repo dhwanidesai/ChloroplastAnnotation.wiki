@@ -14,10 +14,19 @@ Note:- Make sure that the output folders or storing the 16S and not-16S (those t
 
 Here in this example, the nifhForward and nifhReverse folders will store the seuqnces that do not mathc the 16S forward and reverse primers respectively  
 
-## Forward sequences
+### Forward sequences
 
 <code> perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p GTGYCAGCMGCCGCGGTAA -m 16SForward -u not16S_Forward Forward/*.gz </code>
 
-## Reverse sequences
+### Reverse sequences
 
 <code> perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p CCGYCAATTYMTTTRAGTTT -m 16SReverse -u not16S_Reverse Reverse/*.gz </code>
+
+## The fastq files need to gunzipped to uncompress the fastq files
+
+### Forward
+<code> gunzip 16SForward/* </code>
+
+### Reverse
+<code> gunzip 16SReverse/* </code>
+
