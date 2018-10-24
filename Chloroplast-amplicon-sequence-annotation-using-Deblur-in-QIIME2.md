@@ -18,6 +18,6 @@ Here in this example, the nifhForward and nifhReverse folders will store the seu
 
 <code> perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p GTGYCAGCMGCCGCGGTAA -m 16SForward -u not16S_Forward Forward/*.gz </code>
 
-###################### Reverse sequences
+## Reverse sequences
 
-perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p CCGYCAATTYMTTTRAGTTT -m 16SReverse -u nifhReverse --orient reverse Reverse/*.gz
+<code> perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p CCGYCAATTYMTTTRAGTTT -m 16SReverse -u not16S_Reverse Reverse/*.gz </code>
