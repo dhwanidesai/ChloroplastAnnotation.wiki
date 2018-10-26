@@ -46,13 +46,9 @@ run through all samples using listfiles and a Perl one-liner (recommended)
 The listfile should have both forward and reverse files for each sample (one sample per line) separated by a tab "\t"
 
 Example:
-
 Sample1_R1.fastq \t Sample1_R2.fastq
-
 Sample2_R1.fastq \t Sample2_R2.fastq
-
 .
-
 .
 
 <code> ls -1 16SForward/*R1* > 16SForward_R1-files.list </code>
