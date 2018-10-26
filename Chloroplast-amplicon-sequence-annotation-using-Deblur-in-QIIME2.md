@@ -45,7 +45,7 @@ run through all samples using listfiles and a Perl one-liner (recommended)
 ### All samples using a listfile and Perl one-liner
 The listfile should have both forward and reverse files for each sample (one sample per line) separated by a tab "\t"
 
-Example:
+Example: <br>
 Sample1_R1.fastq \t Sample1_R2.fastq <br>
 Sample2_R1.fastq \t Sample2_R2.fastq <br>
 . <br>
