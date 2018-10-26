@@ -20,15 +20,15 @@ Here in this example, the nifhForward and nifhReverse folders will store the seu
 
 ### Reverse sequences
 
-<code> perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p CCGYCAATTYMTTTRAGTTT -m 16SReverse -u not16S_Reverse Reverse/*.gz </code>
+```perl separate-sequences-by-primers.pl --bbmappath ~/Downloads/bbmap -p CCGYCAATTYMTTTRAGTTT -m 16SReverse -u not16S_Reverse Reverse/*.gz```
 
 ## The fastq files need to gunzipped to uncompress the fastq files
 
 ### Forward
-<code> gunzip 16SForward/* </code>
+```gunzip 16SForward/*```
 
 ### Reverse
-<code> gunzip 16SReverse/* </code>
+```gunzip 16SReverse/*```
 
 The above step of scanning by primers will result in sequences matching the 16S primers in each sample file being copied to the 16SFoward and 16SReverse folders. 
 
@@ -40,7 +40,7 @@ run through all samples using listfiles and a Perl one-liner (recommended)
 
 ### One pair of samples at a time using shell script
 
-<code> filteredCommonPEreads.sh C0375_ACAGTG_L001_R1_001-cleaned.fastq C0375_ACAGTG_L001_R2_001-cleaned.fastq </code>
+```filteredCommonPEreads.sh C0375_ACAGTG_L001_R1_001-cleaned.fastq C0375_ACAGTG_L001_R2_001-cleaned.fastq```
 
 ### All samples using a listfile and Perl one-liner
 The listfile should have both forward and reverse files for each sample (one sample per line) separated by a tab "\t"
@@ -51,13 +51,13 @@ Sample2_R1.fastq \t Sample2_R2.fastq <br>
 . <br>
 . <br>
 
-<code> ls -1 16SForward/*R1* > 16SForward_R1-files.list </code>
+```ls -1 16SForward/*R1* > 16SForward_R1-files.list```
 
-<code> ls -1 16SReverse/*R2* > 16SReverse_R2-files.list </code>
+```ls -1 16SReverse/*R2* > 16SReverse_R2-files.list```
 
-<code> paste 16SForward_R1-files.list 16SReverse_R2-files.list > fastq-files-for-matching.list </code>
+```paste 16SForward_R1-files.list 16SReverse_R2-files.list > fastq-files-for-matching.list```
 
-<code> perl -e '$file=shift;open(F,$file);while ($line=<F>){chomp $line; @temp=split("\t",$line); system("filteredCommonPEreads.sh $temp[0] $temp[1]")}' fastq-files-for-matching.list </code>
+```perl -e '$file=shift;open(F,$file);while ($line=<F>){chomp $line; @temp=split("\t",$line); system("filteredCommonPEreads.sh $temp[0] $temp[1]")}' fastq-files-for-matching.list```
 
 The above pairing up step will result in matched forward and reverse files for each sample in the 16SForward and 16SReverse folders respectively.
 
