@@ -43,11 +43,16 @@ run through all samples using listfiles and a Perl one-liner (recommended)
 <code> filteredCommonPEreads.sh C0375_ACAGTG_L001_R1_001-cleaned.fastq C0375_ACAGTG_L001_R2_001-cleaned.fastq </code>
 
 ### All samples using a listfile and Perl one-liner
-The listfile should have both forward and reverse files for each sample (one sample per line) separated by "\t"
+The listfile should have both forward and reverse files for each sample (one sample per line) separated by a tab "\t"
+
 Example:
+
 Sample1_R1.fastq \t Sample1_R2.fastq
+
 Sample2_R1.fastq \t Sample2_R2.fastq
+
 .
+
 .
 
 <code> ls -1 16SForward/*R1* > 16SForward_R1-files.list </code>
