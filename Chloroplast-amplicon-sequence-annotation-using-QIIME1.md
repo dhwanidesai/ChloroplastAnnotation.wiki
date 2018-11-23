@@ -28,11 +28,11 @@ No installation is required to use this helper script for chloroplast annotation
   
 In any case, the permissions for the script need to be changed to make it executable
 
-<code> chmod u+x extract_sequences_for_OTU_ids.pl </code>
+<code>chmod u+x extract_sequences_for_OTU_ids.pl </code>
 
 And then,
 
-<code> cp extract_sequences_for_OTU_ids.pl /home/\<username\>/bin </code>
+<code>cp extract_sequences_for_OTU_ids.pl /home/\<username\>/bin </code>
 
 The PhytoRef sequences Fasta, alignment and taxonomy files need to be copied to a databases folder (if existing). Wherever these files are stored, the path to these files will need to be specified while running the QIIME scripts.
 
@@ -42,15 +42,15 @@ The PhytoRef sequences Fasta, alignment and taxonomy files need to be copied to 
 
 * Separate the Chloroplast like OTUs (those sequences annotated as Chloroplast using the GreenGenes DB in the above SOP) by using the QIIME script **filter_taxa_from_otu_table.py**
 
-<code> filter_taxa_from_otu_table.py -i otu_table.biom -o otu_table_Chloroplast.biom -p c__Chloroplast </code>
+<code>filter_taxa_from_otu_table.py -i otu_table.biom -o otu_table_Chloroplast.biom -p c__Chloroplast </code>
 
 * Convert the Chloroplast OTU table from .biom format to .txt formal using the command **biom convert**
 
-<code> biom convert -i otu_table_Chloroplast.biom -o otu_table_Chloroplast_w_tax.txt --to-tsv --header-key taxonomy </code>
+<code>biom convert -i otu_table_Chloroplast.biom -o otu_table_Chloroplast_w_tax.txt --to-tsv --header-key taxonomy </code>
 
 * Get a list of OTU IDs for the Chloroplast OTUs. You could use the Unix command **cut** for doing this or Alternatively, use text editors or spreadsheets for the purpose
 
-<code> cut -f 1 otu_table_Chloroplast_w_tax.txt > Chloroplast_OTU_IDs.txt </code>
+<code>cut -f 1 otu_table_Chloroplast_w_tax.txt > Chloroplast_OTU_IDs.txt </code>
 
 \*Note: If you use **cut**, you would need to remove the first line of the resulting file, as this contains the column header
 
@@ -64,12 +64,13 @@ The PhytoRef sequences Fasta, alignment and taxonomy files need to be copied to 
 
   Run the script as follows:
 
-<code> mkdir OTUlist-extracted-reads </code>
-<code> extract_sequences_for_OTU_ids.pl --lst Chloroplast_OTUIDS_list.txt --mapfile clustering/final_otu_map_mc1.txt --seqfile combined_fasta/combined_seqs.fna --out OTUlist-extracted-reads </code>
+<code>mkdir OTUlist-extracted-reads </code>
+
+<code>extract_sequences_for_OTU_ids.pl --lst Chloroplast_OTUIDS_list.txt --mapfile clustering/final_otu_map_mc1.txt --seqfile combined_fasta/combined_seqs.fna --out OTUlist-extracted-reads </code>
 
 * The above command will generate a Fasta file containing the reads mapping to the OTUs in OTUID list file. The next step is to pick open reference OTUs using the QIIME script **pick_open_reference_otus.py**. You can use the template parameters file given here to instruct QIIME to use the PhytoRef Fasta, alignment and taxonomy files formatted according to the QIIME script.
 
-<code> pick_open_reference_otus.py -i OTUlist-extracted-reads/Chloroplast_OTU_IDs.txt.extracted.fasta -o Chlaroplast_clustering/ -p Chloroplast_clustering_params.txt -m sortmerna_sumaclust -s 0.1 -v --min_otu_size 1  </code>
+<code>pick_open_reference_otus.py -i OTUlist-extracted-reads/Chloroplast_OTU_IDs.txt.extracted.fasta -o Chlaroplast_clustering/ -p Chloroplast_clustering_params.txt -m sortmerna_sumaclust -s 0.1 -v --min_otu_size 1  </code>
   
 * This should result in an OTU file (in the biom format) containing OTUs picked using the PhytoRef database. From this point on, you could use the scripts and steps mentioned in the 16S SOP to generate OTU relative abundance plots for the differnet samples, Alpha and Beta diversity plots etc.
 \*NOTE:- Sometimes, while using non-standard databases (databases other than the default Greengenes 16S) in QIIME, the tree generation step, which is called from within the OTU picking script, might fail. The reason for this is that there a is an alignment column filtering step prior to the tree building which might filter out a majority of the columns.
