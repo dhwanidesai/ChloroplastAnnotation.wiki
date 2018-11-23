@@ -64,7 +64,8 @@ The PhytoRef sequences Fasta, alignment and taxonomy files need to be copied to 
 
   Run the script as follows:
 
-<code> perl extract_sequences_for_OTU_ids.pl --lst OTUIDS_list.txt --mapfile clustering/final_otu_map_mc1.txt --seqfile combined_fasta/combined_seqs.fna --out OTUlist-extracted-reads </code>
+<code> mkdir OTUlist-extracted-reads </code>
+<code> extract_sequences_for_OTU_ids.pl --lst Chloroplast_OTUIDS_list.txt --mapfile clustering/final_otu_map_mc1.txt --seqfile combined_fasta/combined_seqs.fna --out OTUlist-extracted-reads </code>
 
 * The above command will generate a Fasta file containing the reads mapping to the OTUs in OTUID list file. The next step is to pick open reference OTUs using the QIIME script **pick_open_reference_otus.py**. You can use the template parameters file given here to instruct QIIME to use the PhytoRef Fasta, alignment and taxonomy files formatted according to the QIIME script.
 
