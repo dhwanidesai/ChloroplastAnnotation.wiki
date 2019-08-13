@@ -70,7 +70,7 @@ The PhytoRef sequences Fasta, alignment and taxonomy files need to be copied to 
 
 * The above command will generate a Fasta file containing the reads mapping to the OTUs in OTUID list file. The next step is to pick open reference OTUs using the QIIME script **pick_open_reference_otus.py**. You can use the template parameters file given here to instruct QIIME to use the PhytoRef Fasta, alignment and taxonomy files formatted according to the QIIME script.
 
-<code>pick_open_reference_otus.py -i OTUlist-extracted-reads/Chloroplast_OTU_IDs.txt.extracted.fasta -o Chlaroplast_clustering/ -p Chloroplast_clustering_params.txt -m sortmerna_sumaclust -s 0.1 -v --min_otu_size 1  </code>
+<code>pick_open_reference_otus.py -i OTUlist-extracted-reads/Chloroplast_OTU_IDs.txt.extracted.fasta -o Chlaroplast_clustering/ -p Chloroplast_clustering_params.txt -m sortmerna_sumaclust -r /path/to/databases/phytoref-plast-plus-cyano-sequences-211118.fasta -s 0.1 -v --min_otu_size 1  </code>
   
 * This should result in an OTU file (in the biom format) containing OTUs picked using the PhytoRef database. From this point on, you could use the scripts and steps mentioned in the 16S SOP to generate OTU relative abundance plots for the differnet samples, Alpha and Beta diversity plots etc.
 \*NOTE:- Sometimes, while using non-standard databases (databases other than the default Greengenes 16S) in QIIME, the tree generation step, which is called from within the OTU picking script, might fail. The reason for this is that there a is an alignment column filtering step prior to the tree building which might filter out a majority of the columns.
