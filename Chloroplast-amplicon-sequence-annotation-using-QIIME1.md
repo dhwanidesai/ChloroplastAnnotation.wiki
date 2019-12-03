@@ -15,7 +15,7 @@ Essentially, we utilize this SOP to annotate Chloroplast sequences using the Gre
 
 For example, if you are using QIIME in a virtual environment, you need to activate it first
 
-<code> source ~/miniconda3/bin/activate qiime1 </code>
+<code>conda activate qiime1</code>
 
 * Perl5 with the BioPerl package
 
